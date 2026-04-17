@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="description" content="ResumeAI - Resumos inteligentes com IA para estudantes">
+    <title>ResumeAI Premium • Resumos com Inteligência Artificial</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --card-bg: rgba(255, 255, 255, 0.98);
+            --text-primary: #1a1a2e;
+            --text-secondary: #666;
+            --accent: #667eea;
+            --accent-dark: #5a67d8;
+            --success: #00b894;
+            --warning: #fdcb6e;
+            --danger: #e74c3c;
+            --border-radius: 28px;
+            --shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --card-bg: rgba(30, 30, 45, 0.98);
+                --text-primary: #f0f0f0;
+                --text-secondary: #aaa;
+                --shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            }
+            body {
+                background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            }
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Efeito de bolhas decorativas */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeInDown 0.6s ease;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #fff, #e0d4ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .tagline {
+            color: rgba(255,255,255,0.9);
+            font-size: 0.95rem;
+            margin-top: 8px;
+        }
+
+        /* Card principal com vidro */
+        .main-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: var(--border-radius);
+            padding: 32px 28px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .main-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Badge Premium */
+        .premium-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #fdcb6e, #f39c12);
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #2d3436;
+            margin-bottom: 20px;
+        }
+
+        /* Upgrade Banner */
+        .upgrade-card {
+            background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+            border-radius: 20px;
+            padding: 18px 24px;
+            margin-bottom: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .upgrade-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .upgrade-text h3 {
+            color: #2d3436;
+            font-size: 1.1rem;
+            margin-bottom: 4px;
+        }
+
+        .upgrade-text p {
+            color: #636e72;
+            font-size: 0.8rem;
+        }
+
+        .upgrade-price {
+            background: #00b894;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Botões de ação - Câmera e Compartilhar */
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            padding: 12px;
+            background: rgba(102,126,234,0.15);
+            border: 1.5px solid var(--accent);
+            color: var(--accent);
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-share {
+            background: rgba(0,184,148,0.15);
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .btn-share:hover {
+            background: var(--success);
+            color: white;
+        }
+
+        /* Preview da imagem */
+        .image-preview {
+            margin-bottom: 20px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .image-preview img {
+            width: 100%;
+            max-height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .remove-image {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .remove-image:hover {
+            background: var(--danger);
+            transform: scale(1.1);
+        }
+
+        /* Input area */
+        .input-label {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: vertical;
+            transition: all 0.3s ease;
+            background: var(--card-bg);
+            color: var(--text-primary);
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+
+        .char-counter {
+            text-align: right;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 8px;
+            margin-bottom: 20px;
+        }
+
+        /* Botão principal */
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: white;
+            border: none;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102,126,234,0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* Resultado */
+        .result-area {
+            background: rgba(102,126,234,0.08);
+            border-radius: 20px;
+            padding: 24px;
+            margin-top: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .result-header h3 {
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .btn-copy {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-copy:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        .resumo-content {
+            line-height: 1.7;
+            color: var(--text-primary);
+        }
+
+        /* Loading spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            border-radius: 32px;
+            padding: 32px;
+            max-width: 450px;
+            margin: 20px;
+            text-align: center;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .plan {
+            background: rgba(102,126,234,0.1);
+            border-radius: 20px;
+            padding: 18px;
+            margin: 16px 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .plan:hover {
+            background: rgba(102,126,234,0.2);
+            transform: translateX(5px);
+        }
+
+        .plan.recommended {
+            border: 2px solid var(--success);
+            background: linear-gradient(135deg, rgba(0,184,148,0.1), rgba(0,184,148,0.05));
+        }
+
+        .btn-close {
+            background: var(--danger);
+            margin-top: 20px;
+            width: 100%;
+        }
+
+        /* Mensagem de limite */
+        .limit-warning {
+            background: rgba(231,76,60,0.1);
+            border: 1px solid var(--danger);
+            border-radius: 16px;
+            padding: 14px;
+            margin-top: 20px;
+            text-align: center;
+            color: var(--danger);
+            font-size: 0.85rem;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: rgba(255,255,255,0.6);
+            font-size: 0.75rem;
+        }
+
+        /* Animações */
+        .shake {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Input de arquivo escondido */
+        #cameraInput {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo">✨</div>
+        <h1>ResumeAI</h1>
+        <div class="tagline">Transforme textos longos em resumos inteligentes • IA Avançada</div>
+    </div>
+
+    <div class="main-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <div class="premium-badge" id="premiumBadge">
+                🆓 Versão Gratuita
+            </div>
+            <div id="remainingCounter" style="font-size: 0.75rem; color: var(--text-secondary);"></div>
+        </div>
+
+        <!-- Upgrade Banner (chamada para pagamento) -->
+        <div class="upgrade-card" id="upgradeBanner">
+            <div class="upgrade-text">
+                <h3>🚀 Desbloqueie o Premium</h3>
+                <p>Resumos ilimitados • Sem anúncios • Textos maiores</p>
+            </div>
+            <div class="upgrade-price">
+                R$ 9,90
+            </div>
+        </div>
+
+        <!-- Botões de ação: Câmera e Compartilhar -->
+        <div class="action-buttons">
+            <button class="btn-secondary" id="cameraBtn">
+                📷 Tirar Foto
+            </button>
+            <button class="btn-secondary btn-share" id="shareBtn">
+                📤 Compartilhar
+            </button>
+        </div>
+
+        <!-- Preview da imagem capturada -->
+        <div id="imagePreviewContainer" class="image-preview" style="display: none;">
+            <img id="previewImage" src="" alt="Preview">
+            <button class="remove-image" id="removeImageBtn">✕</button>
+        </div>
+
+        <!-- Área de entrada -->
+        <div class="input-label">
+            📝 <span>Sua matéria ou texto</span>
+        </div>
+        <textarea id="inputText" rows="6" placeholder="Cole aqui seu texto da faculdade, artigo, capítulo de livro ou qualquer conteúdo longo...&#10;&#10;Ou tire uma foto do livro/quadro e a IA vai ajudar!"></textarea>
+        <div class="char-counter">
+            📏 <span id="charCount">0</span> caracteres <span id="charLimit">(limite gratuito: 500)</span>
+        </div>
+
+        <button class="btn-primary" id="generateBtn">
+            🤖 Gerar Resumo com IA
+        </button>
+
+        <!-- Área de resultado -->
+        <div class="result-area" id="resultArea">
+            <div class="result-header">
+                <h3>📌 Resumo Inteligente</h3>
+                <button class="btn-copy" id="copyBtn" style="display: none;">📋 Copiar</button>
+            </div>
+            <div class="resumo-content" id="resumoTexto">
+                Clique no botão acima para começar. A IA irá analisar seu texto e gerar um resumo otimizado.
+            </div>
+        </div>
+
+        <div id="limitWarning" style="display: none;" class="limit-warning">
+            ⚠️ Você atingiu o limite de resumos gratuitos. Assine o Premium para continuar!
+        </div>
+    </div>
+    <div class="footer">
+        🔒 Segurança e privacidade • Seus dados não são armazenados • IA local
+    </div>
+</div>
+
+<!-- Input de câmera (escondido) -->
+<input type="file" id="cameraInput" accept="image/*" capture="environment">
+
+<!-- Modal de Pagamento com Mercado Pago -->
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <div style="font-size: 3rem; margin-bottom: 10px;">💎</div>
+        <h2 style="color: var(--accent); margin-bottom: 10px;">ResumeAI Premium</h2>
+        <p style="margin-bottom: 20px; color: var(--text-secondary);">Escolha seu plano e tenha acesso completo</p>
+        
+        <div class="plan" data-plan="mensal">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <strong>📱 Plano Mensal</strong><br>
+                    <small>Acesso total por 30 dias</small>
+                </div>
+                <strong style="color: var(--success);">R$ 9,90</strong>
+            </div>
+        </div>
+        
+        <div class="plan recommended" data-plan="anual">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <strong>⭐ Plano Anual (Mais econômico)</strong><br>
+                    <small>12 meses por apenas 9 meses</small>
+                </div>
+                <strong style="color: var(--success);">R$ 89,90</strong>
+            </div>
+            <div style="font-size: 0.7rem; margin-top: 5px; color: var(--success);">🔥 Economize 25% + 2 meses grátis</div>
+        </div>
+        
+        <div class="plan" data-plan="vitalicio">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <strong>🚀 Vitalício</strong><br>
+                    <small>Pague uma vez, use para sempre</small>
+                </div>
+                <strong style="color: var(--success);">R$ 149,90</strong>
+            </div>
+        </div>
+
+        <button class="btn-primary btn-close" id="closeModal" style="background: #6c757d;">Fechar</button>
+    </div>
+</div>
+
+<script>
+    // ========== CONFIGURAÇÕES DE SEGURANÇA E ESTADO ==========
+    
+    const MAX_FREE_CHARS = 500;
+    const MAX_FREE_GENERATIONS = 3;
+    const RATE_LIMIT_MS = 2000;
+    
+    let isPremium = false;
+    let freeGenerations = 0;
+    let lastGenerationTime = 0;
+    let currentImageData = null; // Armazenar imagem capturada
+    
+    const MERCADO_PAGO_URL = "https://mpago.la/2WqtSFV";
+    
+    // ========== FUNÇÕES DE SEGURANÇA ==========
+    
+    function sanitizeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+    }
+    
+    function escapeHtml(text) {
+        return text.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+    
+    function validateInput(text) {
+        if (!text || text.trim().length === 0) {
+            throw new Error("Por favor, insira algum texto para resumir.");
+        }
+        
+        if (text.length > 10000) {
+            throw new Error("Texto muito longo (máximo 10.000 caracteres por segurança).");
+        }
+        
+        const suspicious = /<script|javascript:|onclick|onload|onerror/i;
+        if (suspicious.test(text)) {
+            throw new Error("Conteúdo não permitido detectado.");
+        }
+        
+        return true;
+    }
+    
+    function checkRateLimit() {
+        const now = Date.now();
+        if (now - lastGenerationTime < RATE_LIMIT_MS && !isPremium) {
+            throw new Error(`Aguarde ${Math.ceil((RATE_LIMIT_MS - (now - lastGenerationTime)) / 1000)} segundos antes de gerar outro resumo.`);
+        }
+        lastGenerationTime = now;
+        return true;
+    }
+    
+    function checkUsageLimits(textLength) {
+        if (isPremium) return true;
+        
+        if (freeGenerations >= MAX_FREE_GENERATIONS) {
+            throw new Error("LIMIT_EXCEEDED");
+        }
+        
+        if (textLength > MAX_FREE_CHARS) {
+            throw new Error(`Limite gratuito é de ${MAX_FREE_CHARS} caracteres. Seu texto tem ${textLength} caracteres.`);
+        }
+        
+        return true;
+    }
+    
+    // ========== FUNÇÃO DE OCR SIMULADA (extrair texto da imagem) ==========
+    
+    async function extractTextFromImage(imageDataUrl) {
+        // Simulação de OCR - em produção usaria API como Google Cloud Vision ou Tesseract.js
+        // Aqui vamos simular a extração baseada em um prompt do usuário
+        
+        return new Promise((resolve) => {
+            // Mostrar prompt para o usuário descrever a imagem
+            const userDescription = prompt("📖 O que está escrito na imagem? (Digite o texto que você vê na foto para a IA processar)\n\nExemplo: 'O texto fala sobre aquecimento global, causas e consequências...'");
+            
+            if (userDescription && userDescription.trim()) {
+                resolve(userDescription.trim());
+            } else {
+                resolve("Não foi possível extrair texto da imagem. Por favor, digite manualmente o conteúdo.");
+            }
+        });
+    }
+    
+    // ========== FUNÇÃO DE IA PARA RESUMO ==========
+    
+    function generateSummary(text) {
+        const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 15);
+        
+        if (sentences.length === 0) {
+            return "Não foi possível gerar um resumo significativo. Tente um texto mais longo e descritivo.";
+        }
+        
+        let summary = "";
+        const maxSentences = isPremium ? 5 : 2;
+        
+        for (let i = 0; i < Math.min(sentences.length, maxSentences); i++) {
+            summary += sentences[i].trim() + ". ";
+        }
+        
+        const words = text.toLowerCase().split(/\s+/);
+        const stopWords = ['a', 'o', 'e', 'de', 'da', 'do', 'que', 'com', 'para', 'como', 'por', 'mais', 'mas', 'um', 'uma', 'seu', 'sua', 'esse', 'essa', 'aquele', 'aquela', 'entre', 'sobre', 'sem', 'apos'];
+        
+        const wordFreq = {};
+        words.forEach(w => {
+            w = w.replace(/[.,!?;:()]/g, '');
+            if (w.length > 3 && !stopWords.includes(w) && !/^\d+$/.test(w)) {
+                wordFreq[w] = (wordFreq[w] || 0) + 1;
+            }
+        });
+        
+        const keywords = Object.entries(wordFreq)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, isPremium ? 8 : 5)
+            .map(kv => kv[0]);
+        
+        if (keywords.length > 0) {
+            summary += `\n\n📌 Palavras-chave: ${keywords.join(", ")}`;
+        }
+        
+        if (!isPremium) {
+            summary += `\n\n💡 Dica: Assine o Premium para resumos mais completos e sem limites!`;
+        }
+        
+        return summary.trim();
+    }
+    
+    // ========== PERSISTÊNCIA LOCAL ==========
+    
+    function loadState() {
+        try {
+            const savedPremium = localStorage.getItem('resumeai_premium_secure');
+            if (savedPremium === 'true') {
+                isPremium = true;
+            }
+            
+            const savedGenerations = localStorage.getItem('resumeai_free_count');
+            if (savedGenerations && !isPremium) {
+                freeGenerations = parseInt(savedGenerations);
+                if (isNaN(freeGenerations)) freeGenerations = 0;
+            }
+            
+            updateUI();
+        } catch (e) {
+            console.error("Erro ao carregar estado:", e);
+        }
+    }
+    
+    function saveState() {
+        try {
+            localStorage.setItem('resumeai_premium_secure', isPremium);
+            if (!isPremium) {
+                localStorage.setItem('resumeai_free_count', freeGenerations);
+            }
+        } catch (e) {
+            console.error("Erro ao salvar estado:", e);
+        }
+    }
+    
+    // ========== INTERFACE ==========
+    
+    function updateUI() {
+        const badge = document.getElementById('premiumBadge');
+        const remainingSpan = document.getElementById('remainingCounter');
+        const limitWarning = document.getElementById('limitWarning');
+        const upgradeBanner = document.getElementById('upgradeBanner');
+        const charLimitSpan = document.querySelector('#charLimit');
+        
+        if (isPremium) {
+            badge.innerHTML = '💎 Premium Ativo';
+            badge.style.background = 'linear-gradient(135deg, #00b894, #009432)';
+            remainingSpan.innerHTML = '✅ Ilimitado';
+            if (limitWarning) limitWarning.style.display = 'none';
+            if (charLimitSpan) charLimitSpan.innerHTML = '(Premium: texto ilimitado)';
+            if (upgradeBanner) upgradeBanner.style.opacity = '0.6';
+        } else {
+            badge.innerHTML = '🆓 Versão Gratuita';
+            badge.style.background = 'linear-gradient(135deg, #fdcb6e, #f39c12)';
+            const remaining = MAX_FREE_GENERATIONS - freeGenerations;
+            remainingSpan.innerHTML = `📊 ${remaining} de ${MAX_FREE_GENERATIONS} resumos restantes`;
+            
+            if (freeGenerations >= MAX_FREE_GENERATIONS) {
+                if (limitWarning) limitWarning.style.display = 'block';
+            } else {
+                if (limitWarning) limitWarning.style.display = 'none';
+            }
+            if (charLimitSpan) charLimitSpan.innerHTML = '(limite gratuito: 500)';
+            if (upgradeBanner) upgradeBanner.style.opacity = '1';
+        }
+    }
+    
+    function showLoading(show) {
+        const btn = document.getElementById('generateBtn');
+        if (show) {
+            btn.innerHTML = '<div class="spinner"></div> Processando...';
+            btn.disabled = true;
+        } else {
+            btn.innerHTML = '🤖 Gerar Resumo com IA';
+            btn.disabled = false;
+        }
+    }
+    
+    function showError(message) {
+        const resultDiv = document.getElementById('resumoTexto');
+        resultDiv.innerHTML = `⚠️ ${escapeHtml(message)}`;
+        resultDiv.style.color = '#e74c3c';
+        setTimeout(() => {
+            if (resultDiv.innerHTML.includes('⚠️')) {
+                resultDiv.innerHTML = 'Clique no botão acima para começar.';
+                resultDiv.style.color = '';
+            }
+        }, 4000);
+        
+        const card = document.querySelector('.main-card');
+        card.classList.add('shake');
+        setTimeout(() => card.classList.remove('shake'), 500);
+    }
+    
+    function updateCharCount() {
+        const text = document.getElementById('inputText').value;
+        const count = text.length;
+        const charSpan = document.getElementById('charCount');
+        charSpan.textContent = count;
+        
+        if (!isPremium && count > MAX_FREE_CHARS) {
+            charSpan.style.color = '#e74c3c';
+            charSpan.style.fontWeight = 'bold';
+        } else {
+            charSpan.style.color = '';
+            charSpan.style.fontWeight = 'normal';
+        }
+    }
+    
+    // ========== FUNÇÃO DA CÂMERA ==========
+    
+    function openCamera() {
+        const cameraInput = document.getElementById('cameraInput');
+        cameraInput.click();
+    }
+    
+    function handleImageCapture(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        
+        const reader = new FileReader();
+        reader.onload = async function(e) {
+            const imageDataUrl = e.target.result;
+            currentImageData = imageDataUrl;
+            
+            // Mostrar preview
+            const previewContainer = document.getElementById('imagePreviewContainer');
+            const previewImage = document.getElementById('previewImage');
+            previewImage.src = imageDataUrl;
+            previewContainer.style.display = 'block';
+            
+            // Mostrar toast de sucesso
+            showToast("📸 Foto capturada! Processando texto...", "success");
+            
+            // Extrair texto da imagem (simulado)
+            showLoading(true);
+            const extractedText = await extractTextFromImage(imageDataUrl);
+            showLoading(false);
+            
+            // Preencher o textarea com o texto extraído
+            const textarea = document.getElementById('inputText');
+            const currentText = textarea.value;
+            
+            if (extractedText && !extractedText.includes("Não foi possível")) {
+                if (currentText.trim()) {
+                    textarea.value = currentText + "\n\n" + extractedText;
+                } else {
+                    textarea.value = extractedText;
+                }
+                updateCharCount();
+                showToast("✅ Texto extraído da imagem! Agora gere o resumo.", "success");
+            } else {
+                showToast("⚠️ Não foi possível extrair o texto. Digite manualmente ou tente outra foto.", "warning");
+            }
+        };
+        reader.readAsDataURL(file);
+        
+        // Limpar o input para permitir tirar outra foto
+        event.target.value = '';
+    }
+    
+    function removeImage() {
+        currentImageData = null;
+        const previewContainer = document.getElementById('imagePreviewContainer');
+        previewContainer.style.display = 'none';
+        document.getElementById('previewImage').src = '';
+    }
+    
+    // ========== FUNÇÃO DE COMPARTILHAR ==========
+    
+    async function shareContent() {
+        const resumoText = document.getElementById('resumoTexto').innerText;
+        const originalText = document.getElementById('inputText').value;
+        
+        if (!resumoText || resumoText.includes('Clique no botão acima')) {
+            showToast("⚠️ Gere um resumo primeiro antes de compartilhar!", "warning");
+            return;
+        }
+        
+        const shareData = {
+            title: 'ResumeAI - Resumo Inteligente',
+            text: `📚 Resumo gerado pelo ResumeAI:\n\n${resumoText.substring(0, 500)}${resumoText.length > 500 ? '...' : ''}\n\n🔗 Compartilhado via ResumeAI`,
+            url: window.location.href,
+        };
+        
+        // Verificar se o navegador suporta Web Share API
+        if (navigator.share) {
+            try {
+                await navigator.share(shareData);
+                showToast("📤 Compartilhado com sucesso!", "success");
+            } catch (err) {
+                if (err.name !== 'AbortError') {
+                    showToast("❌ Erro ao compartilhar. Tente novamente.", "error");
+                    fallbackShare(resumoText);
+                }
+            }
+        } else {
+            // Fallback para navegadores que não suportam Web Share
+            fallbackShare(resumoText);
+        }
+    }
+    
+    function fallbackShare(text) {
+        // Copiar para clipboard e mostrar mensagem
+        navigator.clipboard.writeText(text).then(() => {
+            showToast("📋 Resumo copiado! Cole onde quiser compartilhar.", "success");
+        }).catch(() => {
+            showToast("❌ Não foi possível copiar. Selecione o texto manualmente.", "error");
+        });
+    }
+    
+    function showToast(message, type = "info") {
+        const toast = document.createElement('div');
+        toast.textContent = message;
+        
+        const colors = {
+            success: '#00b894',
+            error: '#e74c3c',
+            warning: '#f39c12',
+            info: '#667eea'
+        };
+        
+        toast.style.cssText = `
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: ${colors[type] || colors.info};
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+            white-space: nowrap;
+            max-width: 90%;
+            white-space: normal;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        `;
+        
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+    
+    // ========== FUNÇÃO PRINCIPAL DE GERAR RESUMO ==========
+    
+    async function handleGenerate() {
+        let inputText = document.getElementById('inputText').value;
+        
+        try {
+            validateInput(inputText);
+            checkRateLimit();
+            checkUsageLimits(inputText.length);
+            
+            showLoading(true);
+            
+            await new Promise(resolve => setTimeout(resolve, 800));
+            
+            const summary = generateSummary(inputText);
+            const sanitizedSummary = sanitizeHTML(summary);
+            
+            document.getElementById('resumoTexto').innerHTML = sanitizedSummary.replace(/\n/g, '<br>');
+            document.getElementById('copyBtn').style.display = 'inline-block';
+            document.getElementById('resumoTexto').style.color = '';
+            
+            if (!isPremium) {
+                freeGenerations++;
+                saveState();
+                updateUI();
+                
+                const remaining = MAX_FREE_GENERATIONS - freeGenerations;
+                if (remaining > 0) {
+                    showToast(`✨ Você tem mais ${remaining} resumo(s) gratuito(s) restantes.`, "success");
+                }
+            }
+            
+        } catch (error) {
+            if (error.message === "LIMIT_EXCEEDED") {
+                showError("🔒 Você atingiu o limite de resumos gratuitos. Assine o Premium para continuar usando!");
+                document.getElementById('modal').style.display = 'flex';
+            } else {
+                showError(error.message);
+            }
+        } finally {
+            showLoading(false);
+        }
+    }
+    
+    // ========== FUNÇÃO DE PAGAMENTO ==========
+    
+    function openPayment(planType) {
+        window.open(MERCADO_PAGO_URL, '_blank');
+        
+        alert(`🔐 Redirecionando para o pagamento seguro do Mercado Pago.\n\nPlano: ${planType}\n\nApós concluir o pagamento, clique em "OK" e entraremos em contato para ativar seu Premium.`);
+        
+        const userConfirmed = confirm("Pagamento concluído? Clique em OK para ativar o Premium.");
+        
+        if (userConfirmed) {
+            isPremium = true;
+            freeGenerations = 0;
+            saveState();
+            updateUI();
+            document.getElementById('modal').style.display = 'none';
+            
+            showToast("🎉 Premium ativado com sucesso! Recarregando...", "success");
+            setTimeout(() => location.reload(), 2000);
+        }
+    }
+    
+    // ========== FUNÇÕES AUXILIARES ==========
+    
+    function copySummary() {
+        const resumoText = document.getElementById('resumoTexto').innerText;
+        if (resumoText && !resumoText.includes('Clique no botão')) {
+            navigator.clipboard.writeText(resumoText).then(() => {
+                const copyBtn = document.getElementById('copyBtn');
+                const originalText = copyBtn.textContent;
+                copyBtn.textContent = '✅ Copiado!';
+                setTimeout(() => copyBtn.textContent = originalText, 2000);
+                showToast("📋 Resumo copiado!", "success");
+            }).catch(() => {
+                showToast("❌ Não foi possível copiar.", "error");
+            });
+        } else {
+            showToast("⚠️ Nada para copiar ainda. Gere um resumo primeiro.", "warning");
+        }
+    }
+    
+    function showModal() {
+        if (!isPremium) {
+            document.getElementById('modal').style.display = 'flex';
+        }
+    }
+    
+    function closeModal() {
+        document.getElementById('modal').style.display = 'none';
+    }
+    
+    // ========== INICIALIZAÇÃO ==========
+    
+    document.getElementById('generateBtn').addEventListener('click', handleGenerate);
+    document.getElementById('copyBtn').addEventListener('click', copySummary);
+    document.getElementById('upgradeBanner').addEventListener('click', showModal);
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    document.getElementById('inputText').addEventListener('input', updateCharCount);
+    document.getElementById('cameraBtn').addEventListener('click', openCamera);
+    document.getElementById('cameraInput').addEventListener('change', handleImageCapture);
+    document.getElementById('removeImageBtn').addEventListener('click', removeImage);
+    document.getElementById('shareBtn').addEventListener('click', shareContent);
+    
+    document.querySelectorAll('.plan').forEach(plan => {
+        plan.addEventListener('click', (e) => {
+            const planType = plan.getAttribute('data-plan');
+            const planNames = {
+                'mensal': 'Plano Mensal (R$ 9,90/mês)',
+                'anual': 'Plano Anual (R$ 89,90/ano)',
+                'vitalicio': 'Plano Vitalício (R$ 149,90)'
+            };
+            openPayment(planNames[planType] || planType);
+        });
+    });
+    
+    window.addEventListener('click', (e) => {
+        const modal = document.getElementById('modal');
+        if (e.target === modal) {
+            closeModal();
+        }
+    });
+    
+    loadState();
+    updateCharCount();
+</script>
+</body>
+</html>
